@@ -1,0 +1,477 @@
+<!-- ====================================================== -->
+<!-- CO1: HTML Document Structure, Metadata, Web Page Setup -->
+<!-- ====================================================== -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  
+  <!-- CO5: SEO & Responsive Optimization -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+
+  <title>Residential Water Usage Billing Tracker</title>
+
+  <!-- CO2: External Resources & Styling -->
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;600&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+
+  <!-- CO1/CO2: Linking External CSS -->
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+
+<!-- ====================================================== -->
+<!-- CO2: HTML Forms & Input Handling (Authentication UI) -->
+<!-- ====================================================== -->
+<div id="authWrapper" class="auth-wrapper">
+
+    <div class="auth-card">
+
+        <!-- CO1: Heading Elements -->
+        <h2>Water Billing Portal</h2>
+        
+        <!-- CO4: Event Handling via Button Click -->
+        <div class="auth-tabs">
+            <button class="auth-tab-btn active" onclick="toggleAuth('formAdmin')">Admin Login</button>
+            <button class="auth-tab-btn" onclick="toggleAuth('formUser')">Resident Login</button>
+            <button class="auth-tab-btn" onclick="toggleAuth('formRegister')">New Community</button>
+        </div>
+
+
+        <!-- ====================================================== -->
+        <!-- CO2: Form for Admin Login -->
+        <!-- ====================================================== -->
+        <div id="formAdmin" class="auth-form active">
+
+            <div class="form-group">
+                <label>Admin Username</label>
+                <input type="text" id="loginAdminUser" placeholder="admin">
+            </div>
+
+            <div class="form-group">
+                <label>Password</label>
+                <input type="password" id="loginAdminPass" placeholder="••••••••">
+            </div>
+
+            <!-- CO4: DOM Event Trigger -->
+            <button class="btn btn-primary"
+                style="justify-content: center; margin-top: 10px;"
+                onclick="performAdminLogin()">
+                Sign In as Admin
+            </button>
+
+        </div>
+
+
+        <!-- ====================================================== -->
+        <!-- CO2: Form for Resident Login -->
+        <!-- ====================================================== -->
+        <div id="formUser" class="auth-form">
+
+            <div class="form-group">
+                <label>House Number (Username)</label>
+                <input type="text" id="loginHouseNo" placeholder="e.g. A-101">
+            </div>
+
+            <div class="form-group">
+                <label>Password</label>
+                <input type="password" id="loginHousePass" placeholder="Default is your House No">
+            </div>
+
+            <button class="btn btn-primary"
+                style="justify-content: center; margin-top: 10px;"
+                onclick="performUserLogin()">
+                View My Bills
+            </button>
+
+        </div>
+
+
+        <!-- ====================================================== -->
+        <!-- CO2: Registration Form -->
+        <!-- ====================================================== -->
+        <div id="formRegister" class="auth-form">
+
+            <div class="form-group">
+                <label>Community Name</label>
+                <input type="text" id="regCommName" placeholder="Skyline Towers">
+            </div>
+
+            <div class="form-group">
+                <label>Admin Username</label>
+                <input type="text" id="regAdminUser" placeholder="admin">
+            </div>
+
+            <div class="form-group">
+                <label>Admin Password</label>
+                <input type="password" id="regAdminPass" placeholder="••••••••">
+            </div>
+
+            <!-- CO4: Event Driven JS -->
+            <button class="btn btn-primary"
+                style="justify-content: center; margin-top: 10px;"
+                onclick="registerCommunity()">
+                Register & Setup
+            </button>
+
+        </div>
+
+    </div>
+</div>
+
+
+
+<!-- ====================================================== -->
+<!-- CO2: Structured Layout using Semantic Sections -->
+<!-- ====================================================== -->
+<div class="shell" id="appContainer">
+
+
+  <!-- ====================================================== -->
+  <!-- CO2: Sidebar Navigation Structure -->
+  <!-- ====================================================== -->
+  <aside class="sidebar">
+
+    <div class="logo">
+        <div class="logo-icon">💧</div>
+        <div class="logo-text">Aqua<span>Flow</span></div>
+    </div>
+
+    <div class="nav-label">Main Menu</div>
+
+    <nav class="nav">
+
+      <!-- CO4: Navigation with JS event handlers -->
+      <a onclick="switchTab('dashboardTab', this)" class="nav-item active">
+        <span class="nav-icon">⊞</span> Dashboard
+      </a>
+      
+      <a onclick="switchTab('setupTab', this)" class="nav-item" id="navSetup">
+        <span class="nav-icon">🏢</span> Setup Houses
+      </a>
+
+      <a onclick="switchTab('financeTab', this)" class="nav-item" id="navFinance">
+        <span class="nav-icon">💰</span> Finance & Rates
+      </a>
+
+      <a onclick="switchTab('billingTab', this)" class="nav-item" id="navBilling">
+        <span class="nav-icon">📋</span> Generate Bill
+      </a>
+      
+      <a onclick="switchTab('recordsTab', this)" class="nav-item">
+        <span class="nav-icon">👥</span> Billing Records
+      </a>
+
+    </nav>
+
+
+    <!-- CO4: Logout Event -->
+    <div class="sidebar-footer">
+
+      <div class="user-card" style="cursor: pointer;" onclick="logout()">
+
+        <div class="avatar" id="avatarInitials">AD</div>
+
+        <div class="user-info">
+          <div class="user-name" id="displayUserName">Admin</div>
+          <div class="user-role" id="displayRole">Sign Out</div>
+        </div>
+
+      </div>
+
+    </div>
+
+  </aside>
+
+
+
+  <!-- ====================================================== -->
+  <!-- CO2: Main Content Layout -->
+  <!-- ====================================================== -->
+  <main class="main">
+
+
+    <!-- ====================================================== -->
+    <!-- CO2: Dashboard Section -->
+    <!-- ====================================================== -->
+    <div id="dashboardTab" class="tab-content active">
+
+        <div class="topbar">
+          <div>
+            <div class="page-title">Water Billing <strong>Dashboard</strong></div>
+            <div class="page-sub" id="dashSubTitle">Welcome</div>
+          </div>
+        </div>
+
+        <!-- CO2: Grid Layout -->
+        <div class="stats-grid">
+
+          <div class="stat-card">
+            <div class="stat-icon">🏠</div>
+            <div class="stat-label">Registered Houses</div>
+            <div class="stat-value accent" id="dashHouses">0</div>
+          </div>
+
+          <div class="stat-card" id="cardExpense">
+            <div class="stat-icon">💰</div>
+            <div class="stat-label">Total Expense</div>
+            <div class="stat-value danger">₹0.00</div>
+          </div>
+
+          <div class="stat-card">
+            <div class="stat-icon">📋</div>
+            <div class="stat-label">Bills Generated</div>
+            <div class="stat-value warn" id="dashBills">0</div>
+          </div>
+
+          <div class="stat-card">
+            <div class="stat-icon">📈</div>
+            <div class="stat-label">Current Rate/Unit</div>
+            <div class="stat-value success" id="dashRate">₹0.00</div>
+          </div>
+
+        </div>
+    </div>
+
+
+
+    <!-- ====================================================== -->
+    <!-- CO2: Setup Houses Form -->
+    <!-- ====================================================== -->
+    <div id="setupTab" class="tab-content">
+
+        <div class="topbar">
+            <div>
+                <div class="page-title">House <strong>Setup</strong></div>
+                <div class="page-sub">Add houses to the community</div>
+            </div>
+        </div>
+
+        <div class="panel" style="max-width: 600px;">
+
+            <div class="panel-header">
+                <div class="panel-title">Register New House</div>
+                <span class="pill pill-blue" id="houseCountBadge">0 Houses</span>
+            </div>
+
+            <!-- CO2: Input Form -->
+            <div class="form-grid" style="grid-template-columns: 1fr; padding-bottom: 0;">
+                <div class="form-group">
+
+                    <label>House Number</label>
+
+                    <div style="display: flex; gap: 10px;">
+                        <input type="text" id="newHouseNo" placeholder="e.g. A-101" style="flex: 1;">
+                        <button class="btn btn-primary" onclick="addHouse()">Add House</button>
+                    </div>
+
+                    <small style="color: var(--muted); margin-top: 5px;">
+                        *Default password for the resident will be their House Number.
+                    </small>
+
+                </div>
+            </div>
+
+
+            <!-- CO2: Table Structure -->
+            <div class="table-wrap" style="padding: 20px;">
+                <table style="width: 100%;">
+                    <thead>
+                        <tr><th>Registered Houses Database</th></tr>
+                    </thead>
+                    <tbody id="houseListUi">
+                        <tr>
+                            <td style="color: var(--muted); text-align: center;">
+                                No houses added yet.
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+        </div>
+    </div>
+
+
+
+    <!-- ====================================================== -->
+    <!-- CO2 + CO5: Finance & Tariff Calculation -->
+    <!-- ====================================================== -->
+    <div id="financeTab" class="tab-content">
+
+        <div class="topbar">
+            <div>
+                <div class="page-title">Tariff <strong>Calculation</strong></div>
+                <div class="page-sub">Calculate the per-unit rate</div>
+            </div>
+        </div>
+
+        <div class="panel" style="max-width: 600px;">
+
+            <div class="panel-header">
+                <div class="panel-title">Monthly Expenses</div>
+            </div>
+
+            <div class="form-grid">
+
+                <div class="form-group">
+                    <label>Municipality Bill (₹)</label>
+                    <input type="number" id="muncipalityBill" placeholder="25000">
+                </div>
+
+                <div class="form-group">
+                    <label>Water Tankers Bill (₹)</label>
+                    <input type="number" id="tankerBill" placeholder="15000">
+                </div>
+
+                <div class="form-group" style="grid-column: span 2;">
+                    <label>Total Units Consumed (Master Meter)</label>
+                    <input type="number" id="totalCommUnits" placeholder="4000">
+                </div>
+
+            </div>
+
+            <!-- CO4: JS calculation event -->
+            <div style="padding: 0 28px 28px 28px; display: flex; align-items: center; justify-content: space-between;">
+
+                <button class="btn btn-primary" onclick="calculateRate()">
+                    Calculate Rate
+                </button>
+
+                <div style="text-align: right;">
+                    <div style="color: var(--muted); font-size: 12px; text-transform: uppercase;">Calculated Rate</div>
+                    <div id="displayCalculatedRate" style="font-size: 28px; font-weight: bold; color: var(--accent);">₹ 0.00 / Unit</div>
+                </div>
+
+            </div>
+
+        </div>
+    </div>
+
+
+
+    <!-- ====================================================== -->
+    <!-- CO2 + CO4: Bill Generation Form -->
+    <!-- ====================================================== -->
+    <div id="billingTab" class="tab-content">
+
+        <div class="topbar">
+            <div>
+                <div class="page-title">Generate <strong>Water Bill</strong></div>
+                <div class="page-sub">Issue bills to specific houses</div>
+            </div>
+        </div>
+
+        <div class="panel" style="max-width: 600px;">
+
+            <div class="panel-header">
+                <div class="panel-title">Meter Readings</div>
+                <span class="pill pill-blue" id="billingRateBadge">Rate: ₹0.00/Unit</span>
+            </div>
+
+            <div class="form-grid">
+
+                <div class="form-group" style="grid-column: span 2;">
+                    <label>Select House Number</label>
+                    <select id="billingHouseSelect">
+                        <option value="">-- Add houses in Setup first --</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label>Previous Reading (Units)</label>
+                    <input type="number" id="prevReading" placeholder="0">
+                </div>
+
+                <div class="form-group">
+                    <label>Current Reading (Units)</label>
+                    <input type="number" id="currReading" placeholder="0">
+                </div>
+
+            </div>
+
+            <!-- CO4: JS Bill Generation -->
+            <div style="padding: 0 28px 28px 28px;">
+                <button class="btn btn-primary"
+                    onclick="generateBill()"
+                    style="width: 100%; justify-content: center;">
+                    Issue Bill
+                </button>
+            </div>
+
+        </div>
+    </div>
+
+
+
+    <!-- ====================================================== -->
+    <!-- CO5: Records Table & Export Feature -->
+    <!-- ====================================================== -->
+    <div id="recordsTab" class="tab-content">
+
+        <div class="topbar">
+
+            <div>
+                <div class="page-title">Billing <strong>Records</strong></div>
+                <div class="page-sub">View and export invoices</div>
+            </div>
+
+            <!-- CO5: Data Export -->
+            <button class="btn btn-success"
+                id="btnExportExcel"
+                onclick="exportToExcel()"
+                style="background: #27ae60; color: white; border: none;">
+                📊 Export to Excel
+            </button>
+
+        </div>
+
+
+        <!-- CO2: Table Layout -->
+        <div class="panel printable-table">
+
+            <div class="panel-header">
+                <div class="panel-title">Generated Bills Database</div>
+            </div>
+
+            <div class="table-wrap">
+
+              <table>
+
+                <thead>
+                    <tr>
+                        <th>House Number</th>
+                        <th>Units Consumed</th>
+                        <th>Applied Rate</th>
+                        <th>Total Amount</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+
+                <tbody id="billTableBody">
+                    <tr>
+                        <td colspan="5" style="text-align:center; color: var(--muted);">
+                            No bills generated yet.
+                        </td>
+                    </tr>
+                </tbody>
+
+              </table>
+
+            </div>
+        </div>
+
+    </div>
+
+  </main>
+</div>
+
+
+<!-- ====================================================== -->
+<!-- CO3 / CO4 / CO5: External JavaScript Integration -->
+<!-- ====================================================== -->
+<script src="script.js"></script>
+
+</body>
+</html>
